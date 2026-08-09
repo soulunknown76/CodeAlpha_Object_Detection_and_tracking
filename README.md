@@ -15,7 +15,6 @@ A clean, high-performance, and modular Python application for **real-time video 
 - 📹 **Flexible Video Input Sources**:
   - Live webcam stream (`--source 0`).
   - Pre-recorded video files (`.mp4`, `.avi`, `--source path/to/video.mp4`).
-  - Auto-generated synthetic demo video feed (`--source demo`) for instant testing without a hardware camera.
 - 🎯 **Pre-Trained Deep Learning Object Detection**:
   - Powered by Ultralytics **YOLOv8 / YOLO11** trained on the COCO dataset (80 object classes: `person`, `car`, `bus`, `dog`, `bicycle`, etc.).
 - 🔄 **Multi-Object Tracking (MOT)**:
@@ -41,7 +40,7 @@ A clean, high-performance, and modular Python application for **real-time video 
 
 ```mermaid
 flowchart TD
-    A[Video Input Stream<br/>Webcam / File / Demo] --> B[OpenCV VideoCapture]
+    A[Video Input Stream<br/>Webcam / File] --> B[OpenCV VideoCapture]
     B --> C[YOLO Object Detector<br/>yolov8n.pt]
     C -->|Bounding Boxes & Scores| D{Select Tracker Mode}
     D -->|SORT Mode| E[Kalman Filter Trajectory Prediction]
@@ -92,7 +91,6 @@ object detection and tracking/
 ├── main.py               # Main CLI application entry point
 ├── detector_tracker.py   # Core frame processing pipeline & visual HUD engine
 ├── sort_tracker.py       # Standalone 7-State Kalman Filter + Hungarian SORT tracker
-├── generate_demo.py      # Synthetic test video generator utility
 ├── test_tracking.py      # Automated unit tests for SORT algorithm & persistence
 ├── requirements.txt      # Python dependencies manifest
 └── README.md             # Project documentation and guide
@@ -136,9 +134,9 @@ pip install -r requirements.txt
 python main.py --source 0
 ```
 
-#### 2. Synthetic Demo Video (Instant Test without Camera)
+#### 2. Custom Video File Input
 ```bash
-python main.py --source demo
+python main.py --source path/to/video.mp4
 ```
 
 #### 3. Custom Video File with Output Video Recording
@@ -162,7 +160,7 @@ python test_tracking.py
 
 | Option | Flag | Default | Description |
 | :--- | :--- | :--- | :--- |
-| Video Source | `--source` | `0` | Input source: `0` for webcam, video path (e.g. `video.mp4`), or `demo`. |
+| Video Source | `--source` | `0` | Input source: `0` for webcam, or video path (e.g. `video.mp4`). |
 | Model | `--model` | `yolov8n.pt` | Ultralytics YOLO model checkpoint (`yolov8n.pt`, `yolov8s.pt`, `yolov8m.pt`). |
 | Tracker | `--tracker` | `sort` | Tracking algorithm: `sort` (custom Kalman) or `bytetrack`. |
 | Confidence | `--conf` | `0.35` | Object detection confidence threshold (0.0 to 1.0). |
@@ -208,7 +206,7 @@ python test_tracking.py
 <details>
 <summary><b>1. Error: Could not open video input source: 0</b></summary>
 <p>
-Ensure your webcam is connected and not currently locked by another application (e.g., Zoom, Teams, Skype). Alternatively, run <code>python main.py --source demo</code> to test using the synthetic video generator.
+Ensure your webcam is connected and not currently locked by another application (e.g., Zoom, Teams, Skype). Pass a custom camera index or video file path if using an external camera or input file (e.g. <code>python main.py --source 1</code> or <code>python main.py --source input.mp4</code>).
 </p>
 </details>
 

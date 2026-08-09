@@ -32,7 +32,7 @@ class ObjectTrackerApp:
     ):
         """
         Initializes the detection and tracking pipeline.
-        :param source: 0 for webcam, path string for video file, or 'demo'.
+        :param source: 0 for webcam, or path string for video file.
         :param model_name: YOLO model file or pretrained checkpoint name.
         :param tracker_type: 'sort' or 'bytetrack'.
         :param conf_thresh: Confidence threshold for object detection.
@@ -48,17 +48,13 @@ class ObjectTrackerApp:
         self.output_filename = output_filename
         self.headless = headless
 
-        # Handle 'demo' source
-        if str(source).lower() == "demo":
-            from generate_demo import create_demo_video
-            demo_path = "demo_sample.mp4"
-            if not os.path.exists(demo_path):
-                create_demo_video(demo_path)
-            self.source = demo_path
-        elif str(source).isdigit():
+        # Handle source (integer camera index vs file path string)
+        if isinstance(source, str) and source.isdigit():
             self.source = int(source)
-        else:
+        elif isinstance(source, int):
             self.source = source
+        else:
+            self.source = str(source)
 
         print(f"[+] Loading YOLO model ({self.model_name})...")
         self.model = YOLO(self.model_name)

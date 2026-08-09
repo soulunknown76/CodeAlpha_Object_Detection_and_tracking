@@ -15,7 +15,7 @@ def parse_args():
         "--source",
         type=str,
         default="0",
-        help="Input video source: '0' for webcam, file path (e.g. 'video.mp4'), or 'demo' for synthetic test video."
+        help="Input video source: '0' for webcam, or path string for video file (e.g. 'video.mp4')."
     )
     parser.add_argument(
         "--model",

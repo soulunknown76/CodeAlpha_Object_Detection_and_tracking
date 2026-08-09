@@ -23,7 +23,6 @@ __pycache__/
 *.png
 *.jpg
 *.jpeg
-!demo_sample.mp4
 
 # IDE & System Files
 .vscode/
