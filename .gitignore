@@ -1,0 +1,32 @@
+# Python Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# YOLO & Model Weights
+*.pt
+*.onnx
+*.engine
+.ultralytics/
+
+# Output & Sample Video / Image Files
+*.mp4
+*.avi
+*.mkv
+*.png
+*.jpg
+*.jpeg
+!demo_sample.mp4
+
+# IDE & System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
